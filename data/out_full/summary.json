@@ -1,0 +1,129 @@
+{
+  "n_runs": 1200,
+  "n_channels": 24,
+  "success_rate_overall": 0.195,
+  "oof_auc": 0.9819769602378299,
+  "oof_brier": 0.04260103302259187,
+  "static_baseline_per_fold": {
+    "0": "RS_medium@30x (train success 0.60)",
+    "4": "RS_medium@30x (train success 0.60)",
+    "5": "RS_medium@30x (train success 0.55)",
+    "2": "RS_medium@30x (train success 0.55)",
+    "3": "RS_medium@30x (train success 0.60)",
+    "1": "RS_medium@30x (train success 0.60)"
+  },
+  "n_replicates_max": 1,
+  "recommender": {
+    "static": {
+      "success_rate": 0.5833333333333334,
+      "mean_density": 0.019406541043967943,
+      "pct_of_oracle": 0.10390448139345511
+    },
+    "oracle": {
+      "mean_density": 0.18677289741220296
+    },
+    "ml_p>=0.8": {
+      "success_rate": 0.5833333333333334,
+      "mean_density": 0.11924459345472727,
+      "pct_of_oracle": 0.6384469861896371
+    },
+    "ml_p>=0.9": {
+      "success_rate": 0.5416666666666666,
+      "mean_density": 0.07769564354359675,
+      "pct_of_oracle": 0.41598992477010444
+    },
+    "ml_p>=0.95": {
+      "success_rate": 0.5833333333333334,
+      "mean_density": 0.08324036955615902,
+      "pct_of_oracle": 0.44567691945394877
+    }
+  },
+  "best_codec_family_counts": {
+    "DNA-Aeon": 7,
+    "DNA-RS": 4,
+    "DNA-Fountain": 3
+  },
+  "success_by_codec_fidelity": {
+    "high": {
+      "Aeon_high": 0.22,
+      "Aeon_low": 0.55,
+      "Aeon_medium": 0.48,
+      "Fountain_high": 0.17,
+      "Fountain_low": 0.42,
+      "Fountain_medium": 0.33,
+      "RS_high": 0.4,
+      "RS_low": 0.55,
+      "RS_medium": 0.67,
+      "YinYang": 0.08
+    },
+    "low": {
+      "Aeon_high": 0.0,
+      "Aeon_low": 0.0,
+      "Aeon_medium": 0.0,
+      "Fountain_high": 0.0,
+      "Fountain_low": 0.0,
+      "Fountain_medium": 0.0,
+      "RS_high": 0.0,
+      "RS_low": 0.0,
+      "RS_medium": 0.03,
+      "YinYang": 0.0
+    }
+  },
+  "failure_stage_counts": {
+    "decoding": {
+      "DNA-Aeon": 220,
+      "DNA-Fountain": 237,
+      "DNA-RS": 248,
+      "Yin-Yang": 51
+    }
+  },
+  "shap_mean_abs": {
+    "low_fidelity": 3.0766000747680664,
+    "physical_redundancy": 1.87909996509552,
+    "code_rate": 1.2077000141143799,
+    "aging_halflives": 0.9663000106811523,
+    "fam_RS": 0.578000009059906,
+    "sequencing_depth": 0.4214000105857849,
+    "fam_Fountain": 0.18649999797344208,
+    "fam_Aeon": 0.16930000483989716,
+    "fam_YinYang": 0.013199999928474426
+  },
+  "abstention": {
+    "tau_0.8": {
+      "abstain_on_unsolvable": 1.0,
+      "abstain_on_solvable": 0.14285714285714285
+    },
+    "tau_0.9": {
+      "abstain_on_unsolvable": 1.0,
+      "abstain_on_solvable": 0.14285714285714285
+    },
+    "tau_0.95": {
+      "abstain_on_unsolvable": 1.0,
+      "abstain_on_solvable": 0.14285714285714285
+    }
+  },
+  "bootstrap_density_ratio": {
+    "ml80": {
+      "ratio_vs_static": 6.144556785496384,
+      "ci95": [
+        4.215985356924956,
+        8.43536999912839
+      ]
+    },
+    "ml90": {
+      "ratio_vs_static": 4.0035802035802055,
+      "ci95": [
+        2.78929448929449,
+        5.146437346437347
+      ]
+    },
+    "ml95": {
+      "ratio_vs_static": 4.289294489294491,
+      "ci95": [
+        3.142857142857144,
+        5.364303264303266
+      ]
+    }
+  },
+  "oof_auc_high_fidelity_only": 0.9549522113943029
+}
