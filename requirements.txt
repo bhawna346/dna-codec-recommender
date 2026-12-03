@@ -1,0 +1,9 @@
+# Python packages for the analysis (the simulation stack is installed by setup/setup_full.sh)
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+shap
+matplotlib
+dt4dds
