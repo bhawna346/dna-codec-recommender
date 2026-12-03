@@ -1,0 +1,105 @@
+{
+ "n_runs_total": 2064,
+ "n_runs_edge": 864,
+ "auc_all": 0.9534353193773484,
+ "auc_high": 0.9243445394867714,
+ "brier_high": 0.10736612569852168,
+ "replicates_per_design": {
+  "3": 360,
+  "1": 144
+ },
+ "policies_high_fidelity": {
+  "fixed_fidelity_aware": {
+   "mean_success_rate": 0.9722222222222222,
+   "pct_of_oracle": 0.5229889121683773
+  },
+  "ml_tau_0.8": {
+   "mean_success_rate": 1.0,
+   "pct_of_oracle": 0.7994259086002337,
+   "ratio_vs_fixed": 1.5285714285714285,
+   "ci95": [
+    1.0763888888888886,
+    1.9857142857142858
+   ]
+  },
+  "ml_tau_0.9": {
+   "mean_success_rate": 0.9722222222222222,
+   "pct_of_oracle": 0.5551594305458809,
+   "ratio_vs_fixed": 1.0615128115128114,
+   "ci95": [
+    0.8164983362677213,
+    1.3078794201955966
+   ]
+  },
+  "ml_tau_0.95": {
+   "mean_success_rate": 1.0,
+   "pct_of_oracle": 0.5379314525160451,
+   "ratio_vs_fixed": 1.0285714285714285,
+   "ci95": [
+    0.7221813725490195,
+    1.3333333333333333
+   ]
+  }
+ },
+ "fa_picks": {
+  "RS_medium@5": 12
+ },
+ "pooled_success_high": {
+  "1": {
+   "Aeon_low": 0.33,
+   "Aeon_medium": 0.0,
+   "Fountain_low": 0.0,
+   "Fountain_medium": 0.0,
+   "RS_low": 0.0,
+   "RS_medium": 0.06
+  },
+  "2": {
+   "Aeon_low": 0.36,
+   "Aeon_medium": 0.25,
+   "Fountain_low": 0.17,
+   "Fountain_medium": 0.11,
+   "RS_low": 0.11,
+   "RS_medium": 0.33
+  },
+  "3": {
+   "Aeon_low": 0.42,
+   "Aeon_medium": 0.44,
+   "Fountain_low": 0.33,
+   "Fountain_medium": 0.28,
+   "RS_low": 0.33,
+   "RS_medium": 0.67
+  },
+  "4": {
+   "Aeon_low": 0.47,
+   "Aeon_medium": 0.58,
+   "Fountain_low": 0.36,
+   "Fountain_medium": 0.39,
+   "RS_low": 0.42,
+   "RS_medium": 0.69
+  },
+  "5": {
+   "Aeon_low": 0.42,
+   "Aeon_medium": 0.5,
+   "Fountain_low": 0.53,
+   "Fountain_medium": 0.31,
+   "RS_low": 0.67,
+   "RS_medium": 0.97
+  },
+  "10": {
+   "Aeon_low": 0.67,
+   "Aeon_medium": 0.67,
+   "Fountain_low": 0.42,
+   "Fountain_medium": 0.58,
+   "RS_low": 1.0,
+   "RS_medium": 1.0
+  },
+  "30": {
+   "Aeon_low": 0.83,
+   "Aeon_medium": 1.0,
+   "Fountain_low": 0.92,
+   "Fountain_medium": 0.92,
+   "RS_low": 1.0,
+   "RS_medium": 1.0
+  }
+ }
+}
