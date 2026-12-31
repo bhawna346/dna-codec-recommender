@@ -47,6 +47,7 @@ def fixed_rule(train_tab, dc):
 
 high_chs = sorted(df[df.fidelity == 'high'].channel.unique())
 rows = []; calib = {'xgb': [], 'lr': []}
+inner_rows = []   # saved at the end for auditing; never feeds back into any result
 for test in high_chs:
     tr = df[df.channel != test]; te = df[df.channel == test]
     # true per-design outcomes for all channels (used for the no-ML rules; only training channels are read)
@@ -62,8 +63,11 @@ for test in high_chs:
     for kind in ['xgb', 'lr']:
         # inner CV on training channels -> OOF probabilities -> choose tau
         Xtr = feats(tr, kind == 'lr'); ytr = tr.success.values; inner = np.zeros(len(tr))
-        for a, b in GroupKFold(5).split(Xtr, ytr, tr.channel):
+        for k_, (a, b) in enumerate(GroupKFold(5).split(Xtr, ytr, tr.channel)):
             inner[b] = model(kind).fit(Xtr.iloc[a], ytr[a]).predict_proba(Xtr.iloc[b])[:, 1]
+            inner_rows.append(pd.DataFrame({'outer_test_channel': test, 'model': kind, 'inner_fold': k_,
+                                            'job_id': tr.job_id.values[b], 'channel': tr.channel.values[b],
+                                            'success': ytr[b], 'oof_prob': inner[b]}))
         itab = design_table(tr, inner)
         best_tau, best_val = None, -1
         for tau in TAUS:
@@ -81,6 +85,8 @@ for test in high_chs:
     rows.append(row); print(test, row['xgb_tau'], row['xgb_nested_pick'], row['lookup_pick'], flush=True)
 
 R = pd.DataFrame(rows); R.to_csv('robustness_per_channel.csv', index=False)
+# Audit trail: every inner out-of-fold prediction and the fold each job belonged to (outer fold = held-out channel).
+pd.concat(inner_rows, ignore_index=True).to_csv('robustness_inner_predictions.csv', index=False, float_format='%.6f')
 orc = R.oracle.sum(); rng = np.random.default_rng(0); out = {}
 def summarize(col_sr, col_d):
     r = [R.iloc[i][col_d].mean() if False else None for i in []]
