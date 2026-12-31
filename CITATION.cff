@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below until the associated paper is published."
+title: "dna-codec-recommender: code and data for a study of adaptive redundancy in DNA data storage"
+type: software
+authors:
+  - family-names: Mittal
+    given-names: Bhawna
+    affiliation: "Bharati Vidyapeeth's College of Engineering, New Delhi, India"
+    email: bhawnamittal9a@gmail.com
+  - family-names: Tiwari
+    given-names: Mohit
+repository-code: "https://github.com/bhawna346/dna-codec-recommender"
+license: MIT
+keywords:
+  - DNA data storage
+  - digital twin
+  - simulation
+  - redundancy policy
+  - explainable machine learning

@@ -1,19 +1,24 @@
-# Is Channel-Aware Codec Selection Worth It? DNA data storage codecs and an explainable success model
+# When Does Adaptive Redundancy Improve DNA Data Storage Efficiency?
 
-This repository holds the code and data for a simulation study of error-correcting codecs for DNA data storage. It asks whether choosing the codec and its physical redundancy for each storage channel stores more information than a single well-chosen fixed design.
+An explainable machine learning study using digital twin simulations (code and data)
 
-**Author:** Bhawna Mittal, Department of CSE, Bharati Vidyapeeth's College of Engineering, New Delhi
+This repository holds the code and data for a simulation study of error-correcting codecs for DNA data storage. It asks when choosing the physical redundancy (and codec) for each simulated storage channel improves a density proxy over a single well-chosen fixed design. All results are simulation results; they are not measurements of physical storage.
+
+**Authors:** Bhawna Mittal (first author), Department of CSE, Bharati Vidyapeeth's College of Engineering, New Delhi; Mohit Tiwari (corresponding author)
 
 All experiments run on a standard CPU. No GPU is needed.
 
 ## Key results
 
-- **Simulations:** 2,127 runs with the dt4dds digital twin, covering 4 codecs (DNA-RS, DNA Fountain, DNA-Aeon, Yin-Yang), 24 storage channels, and 1 to 30 copies per sequence.
-- **Success model:** an XGBoost classifier predicts whether a file will be recovered on unseen channels. It reaches AUC 0.98 with an expected calibration error of 0.024, and it abstains on every unsolvable channel.
-- **Main result:** the recommender is trained on replicated runs near the failure edge, and its threshold is chosen on training channels only. It stores **1.70× more information per synthesised nucleotide** than the best fixed design (DNA-RS at 1.00 bit/nt, 5 copies) at the same decode rate. The 95% CI is 1.31 to 2.07 and p = 0.004.
-- **Larger file:** the density gain carries over to a 3.8× larger (19 kB) file at 2.08×. Under heavy aging, both policies fail on that file.
+All figures below can be recomputed from the files in `data/`. The density proxy is rho = R / r (code rate in bit/nt divided by copies per sequence); it is zero on decode failure and is not a measured storage capacity.
 
-The accompanying paper is currently under preparation for peer review; a link will be added once it is published.
+- **Simulations:** 2,127 runs with the dt4dds digital twin: 1,200 main-sweep runs (24 channels), 864 replicate runs at the failure edge and 63 runs on a 19 kB file, covering 4 codecs (DNA-RS, DNA Fountain, DNA-Aeon, Yin-Yang) and 1 to 30 copies per sequence. A further 840 pilot runs (naive clustering) are included for reference.
+- **Single-run sweep:** a learned recommender did **not** establish a gain over the fidelity-aware fixed design (ratio 1.17, 95% CI 0.87 to 1.54 at threshold 0.80; other thresholds were lower).
+- **Replicated comparison (exploratory, 12 higher-fidelity channels):** with the threshold chosen on training channels only, the recommender reached **1.70x** the mean realized density of the fixed design (DNA-RS at 1.00 bit/nt, 5 copies); 95% paired bootstrap interval 1.31 to 2.07, one-sided Wilcoxon p = 0.0039, sign-flip p = 0.0036 (unadjusted). Both policies had 97.2% observed mean recovery; this is not evidence of equivalence. An aging-aware lookup with no machine learning reached 1.57x at 88.9% recovery, so the gain comes from adapting redundancy, not necessarily from machine learning.
+- **Success model:** XGBoost, leave-channel-out AUC 0.982 on the main sweep (0.955 on high-fidelity runs) and expected calibration error 0.024 on the replicate data.
+- **Larger file (one 19 kB file, 3.8x larger):** 26/36 versus 24/36 recovered policy evaluations and a descriptive density ratio of 2.08 (0.2763 versus 0.1331). Identical selections shared 9 of the 63 distinct runs. At the heaviest aging level the fixed design recovered 0/12 and the recommender 3/12 (all in one channel).
+
+The accompanying manuscript is under preparation for peer review; a link will be added once it is available.
 
 ## Repository layout
 
@@ -22,8 +27,8 @@ The accompanying paper is currently under preparation for peer review; a link wi
 | `setup/` | `setup_full.sh` installs dt4dds-benchmark, the codecs, CD-HIT and Kalign. `smoke_test.py` checks every codec once. |
 | `colab/` | Google Colab notebook that runs the full sweep on a CPU runtime |
 | `experiments/` | Simulation sweeps: `sweep_full.py` (main, 1,200 runs), `sweep_edge.py` (replicates at the failure edge, 864 runs), `sweep_transfer.py` (19 kB file, 63 runs), `sweep_pilot.py` (840 runs, naive clustering) |
-| `analysis/` | `analyze.py` (main sweep), `analyze_edge.py` (replicate study), `robustness.py` (nested threshold, baselines, calibration, paired tests), `variant.py` (monotone model), `make_figs.py` (paper figures) |
-| `data/` | Raw results of every run (CSV) and the analysis outputs (JSON/CSV) |
+| `analysis/` | `analyze.py` (main sweep), `analyze_edge.py` (replicate study), `robustness.py` (nested threshold, baselines, calibration, paired tests; also writes the inner out-of-fold predictions), `variant.py` (monotone model), `make_figs.py` (paper figures) |
+| `data/` | Raw results of every run (CSV) and the analysis outputs (JSON/CSV), including `robustness_inner_predictions.csv` |
 | `figures/` | Figures generated by `analysis/make_figs.py` |
 
 ## Reproducing the results
@@ -35,7 +40,7 @@ pip install -r requirements.txt
 cd data
 python ../analysis/analyze.py results_full.csv out_full   # main sweep (Tables I, SHAP)
 python ../analysis/analyze_edge.py                        # replicate study
-python ../analysis/robustness.py                          # Table II (nested threshold, baselines, tests)
+python ../analysis/robustness.py                          # Table II (nested threshold, baselines, tests); also writes robustness_inner_predictions.csv
 python ../analysis/make_figs.py                           # figures -> ../figures/
 ```
 
@@ -50,7 +55,7 @@ python ../experiments/sweep_edge.py results_edge.csv 3 45
 python ../experiments/sweep_transfer.py
 ```
 
-## Data columns (`data/results_*.csv`)
+## Data columns (`data/results_full.csv`, `results_edge.csv`, `results_pilot.csv`)
 
 | Column | Meaning |
 |---|---|
@@ -64,6 +69,33 @@ python ../experiments/sweep_transfer.py
 | `code_rate` | Information bits per nucleotide |
 | `runtime_s`, `decode_s` | Wall-clock time of the run and of decoding |
 
+### Transfer file (`data/results_transfer.csv`)
+
+| Column | Meaning |
+|---|---|
+| `job_id`, `channel`, `design` | Unique run key, channel (for example `high\|sd10\|age2`) and design (`config@copies`, for example `RS_medium@5`) |
+| `role` | `fixed` or `recommender` |
+| `sequencing_depth`, `aging_halflives`, `rep` | Channel conditions and replicate index (3 per channel and design) |
+| `success`, `failed_at`, `code_rate`, `runtime_s` | As above |
+
+Each policy has 36 evaluation slots (12 channels x 3 replicates). In the three channels where both policies chose the same design (sequencing depth 5, 20 and 30 at aging level 2), the recommender's slots are the `fixed` rows, so the 63 rows cover all 72 slots; shared runs must not be counted as independent evidence.
+
+### Validation outputs
+
+| File | Meaning |
+|---|---|
+| `robustness_per_channel.csv` | One row per held-out high-fidelity channel: chosen threshold, chosen designs, recovery and density of every policy |
+| `robustness_summary.json` | Ratios, bootstrap intervals, tests, threshold counts and calibration |
+| `robustness_inner_predictions.csv` | Every inner out-of-fold prediction used to choose the thresholds (`outer_test_channel`, `model`, `inner_fold`, `job_id`, `channel`, `success`, `oof_prob`). It also serves as the fold manifest: the outer fold is the held-out channel, and the inner folds are `GroupKFold(5)` over the remaining channels. |
+
+The inner predictions were regenerated by re-running the unchanged selection code; `robustness_per_channel.csv` and `robustness_summary.json` reproduce the archived values exactly (the only difference was in the 17th digit of one logistic-regression calibration value).
+
+## Status and limitations
+
+- The retrospective common-support sensitivity check described in the manuscript is not yet part of this repository.
+- All findings come from one simulation framework (dt4dds) and a small channel grid (12 higher-fidelity channels); inference is exploratory.
+- The transfer test uses one larger file; the redundancy needed under heavy aging was higher than either policy chose.
+
 ## Built on
 
 - [dt4dds](https://github.com/fml-ethz/dt4dds) and [dt4dds-benchmark](https://github.com/fml-ethz/dt4dds-benchmark) (ETH Zürich): the simulator and codec wrappers
@@ -76,9 +108,11 @@ python ../experiments/sweep_transfer.py
 Until the paper is published, please cite the repository:
 
 ```
-B. Mittal, "dna-codec-recommender: code and data for channel-aware codec selection in DNA data storage," 2026.
+B. Mittal and M. Tiwari, "dna-codec-recommender: code and data for a study of adaptive redundancy in DNA data storage," 2026.
 https://github.com/bhawna346/dna-codec-recommender
 ```
+
+A machine-readable `CITATION.cff` is included.
 
 ## License
 
