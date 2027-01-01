@@ -4,7 +4,7 @@ An explainable machine learning study using digital twin simulations (code and d
 
 This repository holds the code and data for a simulation study of error-correcting codecs for DNA data storage. It asks when choosing the physical redundancy (and codec) for each simulated storage channel improves a density proxy over a single well-chosen fixed design. All results are simulation results; they are not measurements of physical storage.
 
-**Authors:** Bhawna Mittal (first author), Department of CSE, Bharati Vidyapeeth's College of Engineering, New Delhi; Mohit Tiwari (corresponding author)
+**Authors:** Bhawna Mittal (first author) and Mohit Tiwari (corresponding author), Department of Computer Science and Engineering, Bharati Vidyapeeth's College of Engineering, New Delhi
 
 All experiments run on a standard CPU. No GPU is needed.
 
