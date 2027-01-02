@@ -1,0 +1,42 @@
+{
+  "source_commit": "59ebc4575283bab33d0a38fccaa5481ae5cb7a",
+  "source_archive_sha256": "0d0c2d8a5ecea7fed2523fd015319ff8b6b4ff4994d1971cfdf63dbb984db64f",
+  "metadata": "Extracted from original scripts and replay; not an original standalone config.",
+  "outer_channels": [
+    "high|sd10|age0",
+    "high|sd10|age1",
+    "high|sd10|age2",
+    "high|sd20|age0",
+    "high|sd20|age1",
+    "high|sd20|age2",
+    "high|sd30|age0",
+    "high|sd30|age1",
+    "high|sd30|age2",
+    "high|sd5|age0",
+    "high|sd5|age1",
+    "high|sd5|age2"
+  ],
+  "nominal_replicate": "0",
+  "coverage_filter": "intersection of recorded rep-0 options across all outer channels; no success filter",
+  "input_precedence": [
+    "results_full.csv",
+    "results_edge.csv"
+  ],
+  "duplicate_rule": "first recorded row wins",
+  "training_floor": 0.95,
+  "rule_families": [
+    "pooled",
+    "first",
+    "second",
+    "joint"
+  ],
+  "strata": [
+    "age",
+    "sequencing_depth"
+  ],
+  "inner_loop": "leave one training channel out",
+  "tie_rule": "maximum metric, success, then fixed family ranking",
+  "observed_metric": "success × nominal density proxy, zero on failure; normalized for blinded rule then rescaled",
+  "candidate_count": 42,
+  "channel_count": 12
+}

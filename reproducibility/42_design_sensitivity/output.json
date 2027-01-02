@@ -1,0 +1,131 @@
+{
+  "transfer": {
+    "fixed": {
+      "slots": 36,
+      "successes": 24,
+      "mean_density": 0.13307342430149446
+    },
+    "adaptive": {
+      "slots": 36,
+      "successes": 26,
+      "mean_density": 0.2763121796260198
+    }
+  },
+  "unique_runs": 63,
+  "shared_channels": 3,
+  "transfer_ratio": 2.0763888888888893,
+  "tests": {
+    "lookup": {
+      "archive_order_bootstrap": [
+        1.0694444444444444,
+        2.0285924369747894
+      ],
+      "mc_one_sided": 0.03065,
+      "rank_exact_one_sided": 0.0205078125,
+      "archived_wilcoxon": 0.0205078125
+    },
+    "xgb_nested": {
+      "archive_order_bootstrap": [
+        1.3142857142857145,
+        2.071428571428571
+      ],
+      "mc_one_sided": 0.0036,
+      "rank_exact_one_sided": 0.00390625,
+      "archived_wilcoxon": 0.00390625
+    },
+    "xgb_0.8": {
+      "archive_order_bootstrap": [
+        1.0808823529411762,
+        1.9861111111111105
+      ],
+      "mc_one_sided": 0.0288,
+      "rank_exact_one_sided": 0.033203125,
+      "archived_wilcoxon": 0.033203125
+    },
+    "xgb_0.9": {
+      "archive_order_bootstrap": [
+        0.8529334230620993,
+        1.3492102492102491
+      ],
+      "mc_one_sided": 0.2353,
+      "rank_exact_one_sided": 0.20458984375,
+      "archived_wilcoxon": 0.20458984375
+    },
+    "xgb_0.95": {
+      "archive_order_bootstrap": [
+        0.712026515151515,
+        1.3333333333333333
+      ],
+      "mc_one_sided": 0.4878,
+      "rank_exact_one_sided": 0.50390625,
+      "archived_wilcoxon": 0.50390625
+    },
+    "lr_nested": {
+      "archive_order_bootstrap": [
+        0.8359014913657772,
+        1.6071899529042386
+      ],
+      "mc_one_sided": 0.17115,
+      "rank_exact_one_sided": 0.24072265625,
+      "archived_wilcoxon": 0.24072265625
+    },
+    "lr_0.8": {
+      "archive_order_bootstrap": [
+        0.3972022462831286,
+        0.9097374847374846
+      ],
+      "mc_one_sided": 0.98835,
+      "rank_exact_one_sided": 0.9931640625,
+      "archived_wilcoxon": 0.9931640625
+    },
+    "lr_0.9": {
+      "archive_order_bootstrap": [
+        0.11052753010905399,
+        0.4377289377289377
+      ],
+      "mc_one_sided": 1.0,
+      "rank_exact_one_sided": 1.0,
+      "archived_wilcoxon": 1.0
+    },
+    "lr_0.95": {
+      "archive_order_bootstrap": [
+        0.09563671622495154,
+        0.33826761473820294
+      ],
+      "mc_one_sided": 1.0,
+      "rank_exact_one_sided": 1.0,
+      "archived_wilcoxon": 1.0
+    }
+  },
+  "three_threshold_holm_using_archived_p": {
+    "xgb_0.8": 0.0864,
+    "xgb_0.9": 0.4706,
+    "xgb_0.95": 0.4878
+  },
+  "restricted_common_support_sensitivity": {
+    "channels": 12,
+    "candidate_options": 42,
+    "one_existing_trial_per_cell": true,
+    "training_recovery_floor": 0.95,
+    "training_folds_without_eligible_rule": 0,
+    "observed": {
+      "archived_ml": {
+        "mean_recovery": 1,
+        "mean_density": 0.3354559237600173
+      },
+      "archived_fixed": {
+        "mean_recovery": 1,
+        "mean_density": 0.1996101364522417
+      },
+      "pooled": {
+        "mean_recovery": 1.0,
+        "mean_density": 0.1996101364522417
+      },
+      "new_non_ml": {
+        "mean_recovery": 0.9166666666666666,
+        "mean_density": 0.18297595841455488
+      }
+    },
+    "caution": "Retrospective rep-0 slice; frozen ML choices were not refit for the restricted grid. Not independent of the original analysis, nor a replicated or equivalence result."
+  }
+}

@@ -1,0 +1,38 @@
+results_edge.csv 103696 9f2e12a46715f4e0ced02ea3f50f42c0b137f5f5bbbb4e5e40f65f76c90e744c True
+results_full.csv 144528 1ccba821117babb9447ab19fb0edbea8046e1cfac98230cc70214248c2c4501f True
+results_transfer.csv 6484 8e7fb7749e4fa4e226ccc89ca83e93e844de789f2f6bf96b2893606b090dd6a6 True
+robustness_per_channel.csv 4192 4ce23562a95c51fb76f54270baed5b513567ddabc937203dab9ff1a9c16434b1 True
+robustness_summary.json 4043 1bcc1b8e9f97971221f6010a0d34afcf17e9977c55b3d6e418e1de0966ab543f True
+Versions numpy= 2.3.5 scipy= 1.17.0
+Exact JSON replay= True
+Observed sensitivity {
+  "channels": 12,
+  "candidate_options": 42,
+  "one_existing_trial_per_cell": true,
+  "training_recovery_floor": 0.95,
+  "training_folds_without_eligible_rule": 0,
+  "observed": {
+    "archived_ml": {
+      "mean_recovery": 1,
+      "mean_density": 0.3354559237600173
+    },
+    "archived_fixed": {
+      "mean_recovery": 1,
+      "mean_density": 0.1996101364522417
+    },
+    "pooled": {
+      "mean_recovery": 1.0,
+      "mean_density": 0.1996101364522417
+    },
+    "new_non_ml": {
+      "mean_recovery": 0.9166666666666666,
+      "mean_density": 0.18297595841455488
+    }
+  },
+  "caution": "Retrospective rep-0 slice; frozen ML choices were not refit for the restricted grid. Not independent of the original analysis, nor a replicated or equivalence result."
+}
+Identities derived by unmodified archived script ["Aeon_low@1", "Aeon_low@10", "Aeon_low@2", "Aeon_low@3", "Aeon_low@30", "Aeon_low@4", "Aeon_low@5", "Aeon_medium@1", "Aeon_medium@10", "Aeon_medium@2", "Aeon_medium@3", "Aeon_medium@30", "Aeon_medium@4", "Aeon_medium@5", "Fountain_low@1", "Fountain_low@10", "Fountain_low@2", "Fountain_low@3", "Fountain_low@30", "Fountain_low@4", "Fountain_low@5", "Fountain_medium@1", "Fountain_medium@10", "Fountain_medium@2", "Fountain_medium@3", "Fountain_medium@30", "Fountain_medium@4", "Fountain_medium@5", "RS_low@1", "RS_low@10", "RS_low@2", "RS_low@3", "RS_low@30", "RS_low@4", "RS_low@5", "RS_medium@1", "RS_medium@10", "RS_medium@2", "RS_medium@3", "RS_medium@30", "RS_medium@4", "RS_medium@5"]
+Archive sha256 0d0c2d8a5ecea7fed2523fd015319ff8b6b4ff4994d1971cfdf63dbb984db64f
+Entries {"verify_archived.py": "ca7b57b49435d2a16c01a20aec4d7ebe534d0ea7ed87bdc7f458f64aee188c14", "frozen_stratified_baseline.py": "a5673353e0a32ef9dd8c47c0abc33075845e189e7c836d776daa2094ecb912fa", "output.json": "94ed8b3f7a6ae397d218c86a6fb0126bf47f120f98945e12ab2f926b3ac7fcc2", "SHA256_INPUTS.txt": "4362b18b6abcef86de7f2b940aa4d791b8c7049e093daae4a651465eb963cc2c", "17_SMPT_Supplementary_Evidence.md": "4a666fc3b7d658fe629464ce0ec888aa24f35468289f7b21f125689f5e820a6a"}
+Channels ["high|sd10|age0", "high|sd10|age1", "high|sd10|age2", "high|sd20|age0", "high|sd20|age1", "high|sd20|age2", "high|sd30|age0", "high|sd30|age1", "high|sd30|age2", "high|sd5|age0", "high|sd5|age1", "high|sd5|age2"]
+
